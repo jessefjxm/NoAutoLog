@@ -1,0 +1,14 @@
+Stops RimWorld's debug log window from opening itself while dev mode is on.
+
+Vanilla behaviour: with dev mode on, any error pops the "Debug log" window by itself. The toggle in that window (canAutoOpen) is a private static field that is not persisted, so it is back to ON after every restart.
+
+This mod prefixes LudeonTK.EditWindow_Log.TryAutoOpen and returns false, so the auto-open path stops before it can set wantsToOpen. The patch is applied from the mod's Mod constructor (CreateModClasses) - before other mods' constructors, asset bundle loading, def loading and the static-constructor phase - with a [StaticConstructorOnStartup] fallback.
+
+Load order matters: put this mod immediately after Harmony, so the patch exists before other mods can log loading-time errors.
+
+The log contents, the log window itself and the manual hotkey are untouched. The "Auto-open is ON" button inside the window has no effect while the mod is enabled.
+
+Requires Harmony. RimWorld 1.7 only.
+
+Source code: https://github.com/jessefjxm/NoAutoLog
+License: MIT

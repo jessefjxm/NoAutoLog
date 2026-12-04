@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>No Auto Log</name>
+  <author>jessefjxm</author>
+  <packageId>jessefjxm.NoAutoLog</packageId>
+  <modVersion>1.0.0</modVersion>
+  <url>https://github.com/jessefjxm/NoAutoLog</url>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+  </loadAfter>
+  <description>Stops RimWorld's debug log window from opening itself while dev mode is on.
+
+Vanilla behaviour: with dev mode on, any error pops the "Debug log" window by itself. The toggle inside that window (LudeonTK.EditWindow_Log.canAutoOpen) is a private static field that is not persisted, so it is back to ON after every restart.
+
+This mod prefixes LudeonTK.EditWindow_Log.TryAutoOpen and returns false, so the auto-open path stops before it can set wantsToOpen. The patch is applied from this mod's Mod constructor, which runs during CreateModClasses - before other mods' constructors, asset bundle loading, def loading and the static-constructor phase. A [StaticConstructorOnStartup] fallback applies the same patch if the Mod constructor did not run.
+
+Load order matters: put this mod immediately after Harmony. Mod constructors run in load order, so an early position is what lets the patch exist before any other mod can log an error while the game is still loading. The old build that patched only at the static-constructor phase still let loading-time errors pop the window.
+
+It does not change the log contents, the log window itself, or the dev-mode hotkey: you can still open the debug log manually, and turning "Auto-open is ON" back on inside the window has no effect while this mod is active.
+
+Requires Harmony. RimWorld 1.7 only.
+
+Source code: https://github.com/jessefjxm/NoAutoLog
+License: MIT.</description>
+</ModMetaData>

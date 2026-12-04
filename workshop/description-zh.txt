@@ -1,0 +1,14 @@
+开发模式（dev mode）下不再自动弹出「Debug log」调试日志窗口。
+
+原版行为：开启开发模式后，任何报错都会自动弹出日志窗口。窗口里的「Auto-open is ON」开关对应私有静态字段 canAutoOpen，不会写进设置，每次重启都回到 ON。
+
+本模组用 Harmony 前缀接管 LudeonTK.EditWindow_Log.TryAutoOpen 并返回 false，自动弹出链路在设置 wantsToOpen 之前就被截断。补丁在模组的 Mod 构造函数（CreateModClasses 阶段）里挂载，早于其它模组的构造函数、AssetBundle 加载、Defs 加载和静态构造阶段；另有 [StaticConstructorOnStartup] 兜底。
+
+排序很重要：请把本模组紧跟在 Harmony 之后。Mod 构造函数按加载顺序执行，越靠前，补丁越能赶在别的模组加载期报错之前生效。
+
+日志内容、日志窗口本身和手动打开热键都不受影响；模组启用期间，窗口里的「Auto-open is ON」按钮无效。
+
+需要 Harmony。仅支持 RimWorld 1.7。
+
+源码：https://github.com/jessefjxm/NoAutoLog
+许可：MIT
