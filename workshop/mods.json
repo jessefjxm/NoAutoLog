@@ -3,13 +3,18 @@
     "folder": "NoAutoLog",
     "packageId": "jessefjxm.NoAutoLog",
     "name_en": "No Auto Log",
-    "name_zh": "No Auto Log（不再自动弹日志）",
-    "preview": "D:\\工作综合区\\rimworld-mod-lab\\src\\NoAutoLog\\About\\Preview.png",
-    "description_en": "D:\\工作综合区\\rimworld-mod-lab\\src\\NoAutoLog\\workshop\\description-en.txt",
-    "description_zh": "D:\\工作综合区\\rimworld-mod-lab\\src\\NoAutoLog\\workshop\\description-zh.txt",
+    "name_zh": "No Auto Log\uFF08\u4E0D\u518D\u81EA\u52A8\u5F39\u65E5\u5FD7\uFF09",
+    "preview": "D:\\\u5DE5\u4F5C\u7EFC\u5408\u533A\\rimworld-mod-lab\\src\\NoAutoLog\\About\\Preview.png",
+    "description_en": "D:\\\u5DE5\u4F5C\u7EFC\u5408\u533A\\rimworld-mod-lab\\src\\NoAutoLog\\workshop\\description-en.txt",
+    "description_zh": "D:\\\u5DE5\u4F5C\u7EFC\u5408\u533A\\rimworld-mod-lab\\src\\NoAutoLog\\workshop\\description-zh.txt",
     "note_en": "Initial release",
-    "note_zh": "初始发布",
-    "workshopDeps": [ "2009463077" ],
-    "repoAbout": "D:\\工作综合区\\rimworld-mod-lab\\src\\NoAutoLog\\About"
+    "note_zh": "\u521D\u59CB\u53D1\u5E03",
+    "deps": null,
+    "load_after": null,
+    "workshopDeps": [
+      "2009463077"
+    ],
+    "repoAbout": "D:\\\u5DE5\u4F5C\u7EFC\u5408\u533A\\rimworld-mod-lab\\src\\NoAutoLog\\About",
+    "publishedFileId": "3850400422"
   }
 ]
